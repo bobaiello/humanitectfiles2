@@ -1,0 +1,29 @@
+# Terraform variables template for Get started tutorial
+# Copy this file to terraform.tfvars and fill in your values
+
+# ================================
+# AWS configuration (if using AWS)
+# ================================
+
+# AWS region for resources
+aws_region = "eu-north-1"
+
+# ================================
+# GCP configuration (if using GCP)
+# ================================
+
+# GCP project ID
+gcp_project_id = "your-gcp-project-id"
+
+# GCP region for resources
+gcp_region = "europe-west3"
+
+# ==================================
+# Azure configuration (if using Azure)
+# ==================================
+
+# Azure subscription ID
+azure_subscription_id = "your-azure-subscription-id"
+
+# Azure location for resources
+azure_location = "northeurope"

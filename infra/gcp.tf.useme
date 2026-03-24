@@ -1,0 +1,55 @@
+terraform {
+  required_providers {
+    google = {
+      source  = "hashicorp/google"
+      version = "~> 7"
+    }
+  }
+}
+
+provider "google" {
+  project = var.gcp_project_id
+  region  = var.gcp_region
+  # Authentication config taken from local gcloud CLI
+}
+
+module "gcp" {
+  source         = "./gcp"
+  gcp_region     = var.gcp_region
+  gcp_project_id = var.gcp_project_id
+}
+
+output "enabled_cloud_provider" {
+  value = "gcp"
+}
+output "k8s_cluster_name" {
+  value = module.gcp.k8s_cluster_name
+}
+output "k8s_connect_command" {
+  value = "gcloud container clusters get-credentials ${module.gcp.k8s_cluster_name} --region ${var.gcp_region} --project ${var.gcp_project_id}"
+}
+output "k8s_cluster_endpoint" {
+  value = module.gcp.k8s_cluster_endpoint
+}
+output "cluster_ca_certificate" {
+  value     = module.gcp.cluster_ca_certificate
+  sensitive = true
+}
+output "gcp_agent_runner_service_account_email" {
+  value = module.gcp.gcp_agent_runner_service_account_email
+}
+output "gcp_project_id" {
+  value = var.gcp_project_id
+}
+output "gcp_region" {
+  value = var.gcp_region
+}
+output "agent_runner_irsa_role_arn" {
+  value = "(for AWS only)"
+}
+output "azure_agent_runner_managed_identity_client_id" {
+  value = "(for Azure only)"
+}
+output "azure_tenant_id" {
+  value = "(for Azure only)"
+}

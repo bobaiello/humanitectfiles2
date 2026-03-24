@@ -1,0 +1,54 @@
+terraform {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 4"
+    }
+  }
+}
+
+provider "azurerm" {
+  subscription_id = var.azure_subscription_id
+  features {}
+  # Authentication config taken from local az CLI
+}
+
+module "azure" {
+  source         = "./azure"
+  azure_location = var.azure_location
+}
+
+output "enabled_cloud_provider" {
+  value = "azure"
+}
+output "k8s_cluster_name" {
+  value = module.azure.k8s_cluster_name
+}
+output "k8s_connect_command" {
+  value = "az aks get-credentials --resource-group ${module.azure.resource_group_name} --name ${module.azure.k8s_cluster_name}"
+}
+output "k8s_cluster_endpoint" {
+  value = module.azure.k8s_cluster_endpoint
+}
+output "cluster_ca_certificate" {
+  value     = module.azure.cluster_ca_certificate
+  sensitive = true
+}
+output "azure_agent_runner_managed_identity_client_id" {
+  value = module.azure.azure_agent_runner_managed_identity_client_id
+}
+output "azure_tenant_id" {
+  value = module.azure.azure_tenant_id
+}
+output "agent_runner_irsa_role_arn" {
+  value = "(for AWS only)"
+}
+output "gcp_agent_runner_service_account_email" {
+  value = "(for GCP only)"
+}
+output "gcp_project_id" {
+  value = "(for GCP only)"
+}
+output "gcp_region" {
+  value = "(for GCP only)"
+}
